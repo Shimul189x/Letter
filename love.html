@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>তোর জন্য একটা চিঠি</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#f6efe4;
+  --paper:#fffdf7;
+  --ink:#3a2f27;
+  --accent:#b5543c;
+  --env:#e8d5b5;
+  --env2:#d9c29a;
+  --shadow:rgba(60,40,20,.18);
+}
+
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#1d1814;
+    --paper:#2a231d;
+    --ink:#eadfd0;
+    --accent:#e08a70;
+    --env:#4a3b2c;
+    --env2:#3b2e22;
+    --shadow:rgba(0,0,0,.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:#1d1814;
+  --paper:#2a231d;
+  --ink:#eadfd0;
+  --accent:#e08a70;
+  --env:#4a3b2c;
+  --env2:#3b2e22;
+  --shadow:rgba(0,0,0,.5);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html, body {
+  margin:0;
+  min-height:100%;
+}
+
+body {
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Hind Siliguri",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* Main screen */
+.stage {
+  min-height:100vh;
+  min-height:100dvh;
+  width:100%;
+  display:grid;
+  place-items:center;
+  padding:24px 16px;
+  padding-top:max(24px,env(safe-area-inset-top));
+  padding-bottom:max(24px,env(safe-area-inset-bottom));
+}
+
+/* Envelope */
+.envelope-box {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.env {
+  position:relative;
+  width:min(86vw,340px);
+  height:min(56vw,220px);
+  background:var(--env);
+  border-radius:8px;
+  box-shadow:0 10px 28px var(--shadow);
+  cursor:pointer;
+  border:0;
+  padding:0;
+  transition:transform .5s,opacity .5s;
+}
+
+.env::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:8px;
+  background:
+    linear-gradient(135deg,transparent 49.5%,var(--env2) 50%) left/50% 100% no-repeat,
+    linear-gradient(225deg,transparent 49.5%,var(--env2) 50%) right/50% 100% no-repeat;
+}
+
+.flap {
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:60%;
+  background:var(--env2);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  border-radius:8px 8px 0 0;
+}
+
+.seal {
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--accent);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  box-shadow:0 2px 8px var(--shadow);
+}
+
+.hint {
+  margin-top:22px;
+  color:var(--accent);
+  font-size:1.05rem;
+  animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity:.4;
+  }
+}
+
+/* Envelope opening */
+.env.open {
+  transform:scale(.8) translateY(-30px);
+  opacity:0;
+  pointer-events:none;
+}
+
+/* Letter screen */
+.letter-screen {
+  display:none;
+  min-height:100vh;
+  min-height:100dvh;
+  width:100%;
+  padding:24px 16px;
+  padding-top:max(24px,env(safe-area-inset-top));
+  padding-bottom:max(24px,env(safe-area-inset-bottom));
+  place-items:center;
+}
+
+.letter-screen.show {
+  display:grid;
+}
+
+/* Letter */
+.letter {
+  width:100%;
+  max-width:520px;
+  margin:auto;
+  animation:rise .8s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Paper */
+.paper {
+  width: 100%;
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 30px 24px;
+  margin: 0 auto;
+  box-shadow: 0 10px 30px var(--shadow);
+  
+  font-family: "Noto Serif Bengali", "Hind Siliguri", serif;
+  font-size: 1.2rem;
+  
+  text-align: justify;
+  text-align-last: justify;
+  overflow-wrap: break-word;
+}
+
+.paper p {
+  margin: 0 0 16px;
+  text-align: justify;
+  text-align-last: justify;
+}
+
+.date {
+  text-align:right;
+  font-size:1rem;
+  opacity:.7;
+  margin:0 0 12px;
+}
+
+.to {
+  font-weight:600;
+  margin:0 0 10px;
+  color:var(--accent);
+  font-size:1.45rem;
+}
+
+.paper p {
+  margin:0 0 10px;
+}
+
+.sign {
+  text-align:right;
+  margin-top:22px;
+  font-weight:600;
+}
+
+/* Mobile */
+@media(max-width:400px) {
+  .paper {
+    padding:24px 18px;
+    font-size:1.15rem;
+  }
+
+  .to {
+    font-size:1.3rem;
+  }
+}
+.kichu{
+  display: flex;
+}
+#musicBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 30px;
+  background: var(--accent);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+</style>
+</head>
+
+<body>
+
+<!-- Envelope screen -->
+<main class="stage" id="envelopeScreen">
+
+  <div class="envelope-box" id="envelopeBox">
+
+    <button class="env" id="env" aria-label="চিঠি খুলুন">
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </button>
+
+    <div class="hint" id="hint">
+      চিঠিটা খুলতে ট্যাপ কর
+    </div>
+
+  </div>
+
+</main>
+
+<!-- Letter screen -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="dehokhan.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn">🔊 Music On</button>
+
+<section class="letter-screen" id="letterScreen">
+
+  <article class="letter">
+
+    <div class="paper">
+
+      <div class="kichu">
+        <p class="date" id="date">
+           ১ জানুয়ারি, ২০২৭
+         </p>
+      </div>
+      <div class="kichu">
+        <p>প্রিয় বন্ধু</p>
+      </div>
+
+      <div id="body">
+
+        <p>
+         আমর অনেক রাগ হয় তোর উপর, তুই নিজে ফ্রেন্ড বানাইছিলি আমারে আমি না, তুই সবাইরে বলছিলি আমি নাকি তোর ফ্রেন্ড তার পর আমি বললাম কিন্তু তোর একটা জিনিস আমার ভালো লাগতো না, তুই যখন rlsn করতে যাস তখন আমারে ভুইলা যাস আমার কথা তোর মনে থাকে না, এই জন্য আমার হিংসা হয়ছে অনেক তার পর থেকে তোর আশে পাশে আমি কোনো ছেলেকে পছন্দ করি না আর তোরেও কোনো ছেলের সাথে rlsn করতে দেয় নাই। কিন্তু তুই আমারে না বলে যখন নতুন একটা rlsn গেছোট আবার আমারে বলোস নাই কারণ আমি তোরে করতে দিমু না এই জন্য, কিন্তু আমি চাই নাই আমাগো দুইজনের মাঝে অন্য কেউ আসুক। আমি কাউকে দেখতে চাই না তোর আর আমার মাঝে, যখনি কেউ আসতো আমার হিংসা হইতো আর যখন আমাকে না বলে নতুন নতুন ছেলের সাথে rlsn করতে গেছোট একবারো বলোস নাই আমারে তখন অনেক রাগ হতো এমন কি রাগের মাথায় কি কি করতাম তা বলার মতো না। মূল কথা বলি বেশি কথা বলমু না, আমার সবচেয়ে বেশি খারাপ তখনিই হইছি যখন দেখছি তোর বান্ধবী গুলার জন্য আমারে বিশ্বাস করোস না, আমি কিছু মনে করি নাই কিন্তু আমার সবচেয়ে বেশি কষ্ট তখন লাগছে, যখন তুই ঢাকায় একটা ছেলের সাথে প্রেম করছিলি আমি শুধু ওরে জিগ্যেস করছি তোর কি লাগে? তার পর ওই কইছে "আখিরে বিছানায় সুইয়ে তোর ভিডিও কইরা আমারে পাঠাইবো " ভদ্রভাবে বললাম, আরো অনেক কিছু বলছে, আমি যখন তোরে স্কিনশর্ট দিয়া দেখালাম তোর ব্যাপারে কি কি বলছে এত খারাপ কথা বলছে আমি নিজেরে সামলায় রাখতে পারতাছিলাম না যদি ওই পোলার ঠিকানা জানতাম তাহলে তো হইছিলো আমি অবশ্যই যাইতাম, তোরে দেখানোর পর তুই এমন কইরা ইগনোর করলি যেমন তুই আমারে চিনোস না, আমিও তোরে চিনি না এমন কইরা কথা বলতাছিলি মনে হয়তাছিলো আমি কেউ না তোর এমন রুপ দেখে আমি রাগে আমার ফোন ভেঙ্গে ফেলছি রাগে বিশ্বাস করবি না জানি সমস্যা নাই, তোর এমন আচরণ দেখে আমি অনেক কষ্ট পাইছিলাম যাই হোক এমন আরেকটা করছিলি ওইটা বললাম না, তোর এমন বিভিন্ন রুপ দেখে এখন আমারও ভালো মানুষ থাকতে মন চাই না, আমারও মন চাই তোরে মেরে ফেলি কিন্তু কি করমু তোরে ভালোবাসি 🫠🫠 তোর আব্বুর কাছে সামান্য বিচার দিছিলাম ভাবছিলাম তোর আব্বু তোরে শাসন করবো তুই আর অন্য ছেলেদের পিছনে ঘুরবি না 🤧🤧 কিন্তু এর পুরো উল্টো হইলো এখন তুই আরো করোছ, ভাবছিলাম তোর আব্বুরে পরে তোর পক্ষে থেকে প্রস্তাব পাঠাবো কিন্তু তোর এমন করোস দিন দিন আমি এখন অনেক খারাপ হইয়া গেছি, তোর কাছে অনেক নিচে নামছি তোর আব্বুর কাছে ফাজিল ছেলে হইছি, সবার সমানে অপমান হইছি, ভাবছি তুই ইকটু সাপোর্ট করলে কারো কথা মনে লাগবো না কিন্তু তুই আমারে এখন চিনোস না 🫠🫠 হাই হোক আমার এই কথা গুলোর কোনো দাম নাই তোর কাছে আবার কারো কাছেও নাই। কিন্তু একটা কথা সত্যি আমি আসলেই তোরে ভালোবাসি যা কিছু করছি তার জন্য I'm sorry এখন সরি বললে তোর রাগ কমবো না কিন্তু আমি আর তোরে জালামু না, যখন তোর আব্বু আম্মু কিছু বলে তোকে তা নিয়ে নিরবে রাতের বেলা কান্না করোস তখন আমার রাগ উঠে তোর আব্বু আম্মুর উপর বুঝাতে পারমু না পারলে মাফ করে দেস আর ঘুরমু না তোর পিছনে ❤️‍🩹❤️‍🩹
+        </p>
+
+
+      </div>
+
+      <p class="sign" id="sign">
+        <div class="kichu">
+           <p>তোর বন্ধু,</p>
+        </div>
+        <div class="kichu">
+          <p>Dorax আমি</p>
+        </div>
+      </p>
+
+    </div>
+
+  </article>
+
+</section>
+
+<script>
+
+const envelope = document.getElementById("env");
+const hint = document.getElementById("hint");
+
+const envelopeScreen = document.getElementById("envelopeScreen");
+const letterScreen = document.getElementById("letterScreen");
+
+let opened = false;
+
+envelope.addEventListener("click", function() {
+
+  if (opened) return;
+
+  opened = true;
+
+  // Envelope animation
+  envelope.classList.add("open");
+
+  hint.style.display = "none";
+
+  // Show letter after animation
+  setTimeout(function() {
+
+    envelopeScreen.style.display = "none";
+
+    letterScreen.classList.add("show");
+
+    // Start at top if letter is taller than screen
+    window.scrollTo(0, 0);
+
+  }, 500);
+
+});
+
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+// Try autoplay
+window.addEventListener("load", () => {
+  music.play().then(() => {
+    musicBtn.textContent = "🔊 Music On";
+  }).catch(() => {
+    musicBtn.textContent = "🔇 Tap to Play";
+  });
+});
+
+// Play music on first interaction
+document.addEventListener("click", function startMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      musicBtn.textContent = "🔊 Music On";
+    }).catch(() => {});
+  }
+}, { once: true });
+
+// Music button
+musicBtn.addEventListener("click", (event) => {
+  event.stopPropagation();
+  
+  if (music.paused) {
+    music.play();
+    musicBtn.textContent = "🔊 Music On";
+  } else {
+    music.pause();
+    musicBtn.textContent = "🔇 Music Off";
+  }
+});
+
+</script>
+
+</body>
+</html>
